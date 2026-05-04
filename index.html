@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 행정보조시스템 수요조사 | 광주보건대학교 AI대학혁신본부</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0e1a;
+    --ink-soft: #1a2238;
+    --paper: #f5f1e8;
+    --paper-warm: #ede6d3;
+    --accent: #c9462c;
+    --accent-deep: #8b2818;
+    --line: #2a3247;
+    --muted: #6b6456;
+    --ok: #2d5a3d;
+    --grid: rgba(10, 14, 26, 0.06);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'IBM Plex Sans KR', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    font-weight: 400;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 40px 40px;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 60px 32px 120px;
+  }
+
+  /* Header */
+  .header {
+    border-top: 8px solid var(--ink);
+    border-bottom: 1px solid var(--line);
+    padding: 32px 0 28px;
+    margin-bottom: 48px;
+    position: relative;
+  }
+
+  .header-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+
+  .header-meta .doc-id {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 4px 10px;
+  }
+
+  .title-block {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 28px;
+    align-items: end;
+  }
+
+  .title-mark {
+    font-family: 'Gowun Batang', serif;
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 0.85;
+    color: var(--accent);
+  }
+
+  .title-text h1 {
+    font-family: 'Gowun Batang', serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .title-text .subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+
+  /* Intro */
+  .intro {
+    background: var(--paper-warm);
+    border-left: 4px solid var(--accent);
+    padding: 24px 28px;
+    margin-bottom: 56px;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .intro strong { color: var(--accent-deep); font-weight: 600; }
+
+  .intro-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--line);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .intro-meta div span {
+    display: block;
+    color: var(--ink);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  /* Sections */
+  .section {
+    margin-bottom: 56px;
+    border: 1px solid var(--line);
+    background: rgba(255, 253, 247, 0.6);
+    backdrop-filter: blur(2px);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 20px 28px;
+    border-bottom: 1px solid var(--line);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+  }
+
+  .section-header h2 {
+    font-family: 'Gowun Batang', serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .section-body { padding: 28px 32px; }
+
+  /* Form fields */
+  .field { margin-bottom: 24px; }
+  .field:last-child { margin-bottom: 0; }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 8px;
+    letter-spacing: 0.01em;
+  }
+
+  label .required {
+    color: var(--accent);
+    margin-left: 4px;
+  }
+
+  label .hint {
+    display: block;
+    font-weight: 300;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 2px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  input[type="number"]:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(201, 70, 44, 0.12);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 90px;
+    font-family: inherit;
+  }
+
+  /* Checkboxes / radios */
+  .checks {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 16px;
+    margin-top: 4px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .check-item:hover { background: var(--paper-warm); border-color: var(--accent); }
+
+  .check-item input {
+    margin-right: 10px;
+    margin-top: 3px;
+    accent-color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .check-item.full { grid-column: 1 / -1; }
+
+  /* Repeating block: 업무별 작성 */
+  .task-block {
+    border: 1px dashed var(--line);
+    padding: 24px;
+    margin-bottom: 16px;
+    background: #fff;
+    position: relative;
+  }
+
+  .task-block-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .task-block-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  .btn-remove {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    padding: 4px 10px;
+    font-size: 11px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+
+  .btn-remove:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .btn-add {
+    width: 100%;
+    padding: 14px;
+    border: 1px dashed var(--ink);
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-add:hover { background: var(--ink); color: var(--paper); }
+
+  /* Likert scale */
+  .likert {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+
+  .likert label {
+    text-align: center;
+    padding: 12px 8px;
+    border: 1px solid var(--line);
+    background: #fff;
+    cursor: pointer;
+    margin: 0;
+    transition: all 0.15s;
+    font-size: 12px;
+  }
+
+  .likert input { display: none; }
+
+  .likert input:checked + span {
+    display: block;
+  }
+
+  .likert label:has(input:checked) {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .likert label .num {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  /* Submit */
+  .submit-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 2px solid var(--ink);
+    gap: 20px;
+  }
+
+  .submit-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .btn-submit {
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 16px 40px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-submit::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: var(--accent);
+    transition: left 0.3s;
+    z-index: 0;
+  }
+
+  .btn-submit span { position: relative; z-index: 1; }
+  .btn-submit:hover::before { left: 0; }
+
+  /* Status message */
+  .status {
+    margin-top: 20px;
+    padding: 16px;
+    border: 1px solid;
+    font-size: 13px;
+    display: none;
+  }
+
+  .status.show { display: block; }
+  .status.ok { background: #e8f0e9; color: var(--ok); border-color: var(--ok); }
+  .status.err { background: #fde8e3; color: var(--accent-deep); border-color: var(--accent); }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    margin-top: 80px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* Responsive */
+  @media (max-width: 720px) {
+    .container { padding: 32px 20px 80px; }
+    .title-block { grid-template-columns: 1fr; gap: 16px; }
+    .title-mark { font-size: 56px; }
+    .title-text h1 { font-size: 24px; }
+    .field-row { grid-template-columns: 1fr; }
+    .checks { grid-template-columns: 1fr; }
+    .intro-meta { grid-template-columns: 1fr; }
+    .likert { grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .likert label { padding: 8px 4px; font-size: 10px; }
+    .likert label .num { font-size: 14px; }
+    .submit-row { flex-direction: column; }
+    .btn-submit { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- 헤더 -->
+  <header class="header">
+    <div class="header-meta">
+      <span>광주보건대학교 · AI대학혁신본부</span>
+      <span class="doc-id">DOC-AI-ADMIN-2026-001</span>
+    </div>
+    <div class="title-block">
+      <div class="title-mark">需</div>
+      <div class="title-text">
+        <h1>AI 행정보조시스템 수요조사</h1>
+        <div class="subtitle">Demand Survey for AI-based Administrative Assistant System</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 인트로 -->
+  <div class="intro">
+    본 수요조사는 <strong>광주보건대학교 AI대학혁신본부</strong>가 추진하는 <strong>AI 행정보조시스템</strong> 도입을 위해 각 부서의 반복업무 현황과 자동화 우선순위를 파악하기 위한 자료입니다. 응답 내용은 Google Sheets에 자동 집계되어 시스템 설계 단계에서 부서별 맞춤형 AI 에이전트 개발에 활용됩니다. 응답 소요시간은 약 10~15분이며, 수집된 정보는 본 사업 목적 외에는 사용되지 않습니다.
+    <div class="intro-meta">
+      <div>조사기간<span>2026.05 ~ 2026.06</span></div>
+      <div>응답대상<span>전 부서 행정담당자</span></div>
+      <div>문의<span>AI대학혁신본부</span></div>
+    </div>
+  </div>
+
+  <form id="surveyForm">
+
+    <!-- 섹션 1: 응답자 정보 -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">SECTION 01</span>
+        <h2>응답자 기본 정보</h2>
+      </div>
+      <div class="section-body">
+
+        <div class="field-row">
+          <div class="field">
+            <label>소속 부서<span class="required">*</span></label>
+            <select name="department" required>
+              <option value="">— 선택 —</option>
+              <optgroup label="대학본부">
+                <option>총장실</option>
+                <option>기획처</option>
+                <option>교무처</option>
+                <option>학생처</option>
+                <option>입학처</option>
+                <option>총무처</option>
+                <option>사무처</option>
+              </optgroup>
+              <optgroup label="교육·연구">
+                <option>교수학습지원센터</option>
+                <option>AI대학혁신본부</option>
+                <option>AI융합교육혁신원</option>
+                <option>산학협력단</option>
+                <option>RISE사업단</option>
+              </optgroup>
+              <optgroup label="학생지원">
+                <option>취업지원처</option>
+                <option>학생상담센터</option>
+                <option>국제교류원</option>
+                <option>평생교육원</option>
+                <option>장학팀</option>
+              </optgroup>
+              <optgroup label="기타">
+                <option>도서관</option>
+                <option>전산정보팀</option>
+                <option>시설팀</option>
+                <option>홍보팀</option>
+                <option>직접입력</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="field">
+            <label>세부 팀/담당<span class="hint">예: 학사운영팀, 등록금팀</span></label>
+            <input type="text" name="team" placeholder="세부 팀명 입력">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>직위 / 직급<span class="required">*</span></label>
+            <select name="position" required>
+              <option value="">— 선택 —</option>
+              <option>처장 / 본부장 / 원장</option>
+              <option>팀장 / 부장</option>
+              <option>과장 / 차장</option>
+              <option>주임 / 대리</option>
+              <option>일반 직원</option>
+              <option>조교 / 계약직</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>해당 부서 근무 연차</label>
+            <select name="tenure">
+              <option value="">— 선택 —</option>
+              <option>1년 미만</option>
+              <option>1~3년</option>
+              <option>4~7년</option>
+              <option>8~15년</option>
+              <option>15년 이상</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>응답자 성명<span class="required">*</span></label>
+            <input type="text" name="name" required>
+          </div>
+          <div class="field">
+            <label>이메일 / 연락처<span class="hint">후속 인터뷰 시 사용</span></label>
+            <input type="email" name="contact" placeholder="example@ghu.ac.kr">
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 섹션 2: 부서 업무 개요 -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">SECTION 02</span>
+        <h2>부서 업무 개요</h2>
+      </div>
+      <div class="section-body">
+
+        <div class="field">
+          <label>부서 핵심 업무 요약<span class="required">*</span>
+            <span class="hint">3~5문장으로 부서가 담당하는 주요 업무를 서술해 주세요.</span>
+          </label>
+          <textarea name="dept_summary" required placeholder="예시: 본 부서는 재학생 학적 관리, 수강신청·성적처리, 학사일정 운영, 졸업사정 등을 담당하며…"></textarea>
+        </div>
+
+        <div class="field">
+          <label>현재 부서 인원 / 1인당 업무량 체감</label>
+          <div class="field-row">
+            <input type="text" name="staff_count" placeholder="총 인원 (예: 7명)">
+            <select name="workload">
+              <option value="">업무량 체감</option>
+              <option>여유 있음</option>
+              <option>적정 수준</option>
+              <option>다소 과중</option>
+              <option>심각하게 과중</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>현재 주로 사용하는 도구 (복수 선택)</label>
+          <div class="checks">
+            <label class="check-item"><input type="checkbox" name="tools" value="MS Excel">MS Excel</label>
+            <label class="check-item"><input type="checkbox" name="tools" value="Google Sheets">Google Sheets</label>
+            <label class="check-item"><input type="checkbox" name="tools" value="한글(HWP)">한글 (HWP)</label>
+            <label class="check-item"><input type="checkbox" name="tools" value="MS Word">MS Word</label>
+            <label class="check-item"><input type="checkbox" name="tools" value="학사정보시스템">학사정보시스템</label>
+            <label class="check-item"><input type="checkbox" name="tools" value="그룹웨어">그룹웨어 (전자결재)</label>
+            <label class="check-item"><input type="checkbox" name="tools" value="이메일">이메일</label>
+            <label class="check-item"><input type="checkbox" name="tools" value="카카오톡/메신저">카카오톡 / 메신저</label>
+            <label class="check-item"><input type="checkbox" name="tools" value="ChatGPT/Claude">ChatGPT / Claude 등 생성형 AI</label>
+            <label class="check-item"><input type="checkbox" name="tools" value="기타">기타 (아래 기입)</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>기타 사용 도구 / 시스템</label>
+          <input type="text" name="tools_etc" placeholder="기타 도구가 있다면 입력해 주세요">
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 섹션 3: 반복업무 / AI 자동화 후보 -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">SECTION 03</span>
+        <h2>반복업무 식별 (AI 자동화 후보)</h2>
+      </div>
+      <div class="section-body">
+
+        <p style="font-size: 13px; color: var(--muted); margin-bottom: 20px; line-height: 1.7;">
+          시간이 많이 소요되거나 반복적으로 발생하는 업무를 <strong style="color:var(--ink)">최대 5건</strong>까지 작성해 주세요.<br>
+          각 업무는 AI 에이전트 개발 시 우선순위 산정에 활용됩니다.
+        </p>
+
+        <div id="taskList">
+          <!-- 동적으로 추가됨 -->
+        </div>
+
+        <button type="button" class="btn-add" id="addTaskBtn">+ 반복업무 추가</button>
+
+      </div>
+    </section>
+
+    <!-- 섹션 4: AI 활용 경험 및 인식 -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">SECTION 04</span>
+        <h2>AI 활용 경험 및 기대</h2>
+      </div>
+      <div class="section-body">
+
+        <div class="field">
+          <label>생성형 AI(ChatGPT, Claude 등) 사용 경험</label>
+          <div class="checks">
+            <label class="check-item"><input type="radio" name="ai_exp" value="없음">전혀 없음</label>
+            <label class="check-item"><input type="radio" name="ai_exp" value="가끔">월 1~2회 가끔 사용</label>
+            <label class="check-item"><input type="radio" name="ai_exp" value="자주">주 1회 이상 사용</label>
+            <label class="check-item"><input type="radio" name="ai_exp" value="매일">거의 매일 업무에 사용</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>AI 행정보조 도입 시 기대 효과 (복수 선택)</label>
+          <div class="checks">
+            <label class="check-item"><input type="checkbox" name="expect" value="시간절감">반복업무 시간 절감</label>
+            <label class="check-item"><input type="checkbox" name="expect" value="오류감소">휴먼 에러 감소</label>
+            <label class="check-item"><input type="checkbox" name="expect" value="문서품질">문서 품질 향상</label>
+            <label class="check-item"><input type="checkbox" name="expect" value="의사결정">의사결정 데이터 분석</label>
+            <label class="check-item"><input type="checkbox" name="expect" value="민원응대">민원·문의 자동 응답</label>
+            <label class="check-item"><input type="checkbox" name="expect" value="공문생성">공문·보고서 초안 생성</label>
+            <label class="check-item"><input type="checkbox" name="expect" value="번역">번역·외국인 응대</label>
+            <label class="check-item"><input type="checkbox" name="expect" value="기타">기타</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>AI 도입에 대한 우려사항 (복수 선택)</label>
+          <div class="checks">
+            <label class="check-item"><input type="checkbox" name="concern" value="개인정보">개인정보 / 보안 유출</label>
+            <label class="check-item"><input type="checkbox" name="concern" value="정확성">결과의 정확성·신뢰성</label>
+            <label class="check-item"><input type="checkbox" name="concern" value="일자리">일자리 / 업무 축소 우려</label>
+            <label class="check-item"><input type="checkbox" name="concern" value="학습">새로운 도구 학습 부담</label>
+            <label class="check-item"><input type="checkbox" name="concern" value="책임">결과에 대한 책임 소재</label>
+            <label class="check-item"><input type="checkbox" name="concern" value="비용">도입·유지 비용</label>
+            <label class="check-item"><input type="checkbox" name="concern" value="없음">특별한 우려 없음</label>
+            <label class="check-item"><input type="checkbox" name="concern" value="기타">기타</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>AI 행정보조시스템 도입 의향<span class="required">*</span>
+            <span class="hint">5점 척도: 1(전혀 원하지 않음) ~ 5(매우 원함)</span>
+          </label>
+          <div class="likert">
+            <label><input type="radio" name="willingness" value="1" required><span class="num">1</span><span>매우<br>부정적</span></label>
+            <label><input type="radio" name="willingness" value="2"><span class="num">2</span><span>다소<br>부정적</span></label>
+            <label><input type="radio" name="willingness" value="3"><span class="num">3</span><span>보통</span></label>
+            <label><input type="radio" name="willingness" value="4"><span class="num">4</span><span>다소<br>긍정적</span></label>
+            <label><input type="radio" name="willingness" value="5"><span class="num">5</span><span>매우<br>긍정적</span></label>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 섹션 5: 데이터 / 보안 -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">SECTION 05</span>
+        <h2>데이터 및 보안 환경</h2>
+      </div>
+      <div class="section-body">
+
+        <div class="field">
+          <label>업무에서 다루는 민감 정보 (복수 선택)</label>
+          <div class="checks">
+            <label class="check-item"><input type="checkbox" name="sensitive" value="학생개인정보">학생 개인정보 (성명·주민번호·연락처)</label>
+            <label class="check-item"><input type="checkbox" name="sensitive" value="성적">학생 성적·평가 자료</label>
+            <label class="check-item"><input type="checkbox" name="sensitive" value="교직원인사">교직원 인사 정보</label>
+            <label class="check-item"><input type="checkbox" name="sensitive" value="재정">예산·재정 정보</label>
+            <label class="check-item"><input type="checkbox" name="sensitive" value="입시">입시 자료</label>
+            <label class="check-item"><input type="checkbox" name="sensitive" value="의무기록">의무·건강 기록</label>
+            <label class="check-item"><input type="checkbox" name="sensitive" value="없음">민감 정보 없음</label>
+            <label class="check-item"><input type="checkbox" name="sensitive" value="기타">기타</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>AI 시스템에 입력 가능한 데이터 범위</label>
+          <select name="data_scope">
+            <option value="">— 선택 —</option>
+            <option>비식별/공개 정보만 입력 가능</option>
+            <option>익명화 후 입력 가능</option>
+            <option>내부망 격리 환경에서만 입력 가능</option>
+            <option>제한 없이 입력 가능 (낮은 민감도)</option>
+            <option>잘 모르겠음 / 검토 필요</option>
+          </select>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 섹션 6: 자유 의견 -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">SECTION 06</span>
+        <h2>자유 의견</h2>
+      </div>
+      <div class="section-body">
+
+        <div class="field">
+          <label>AI 행정보조시스템에 꼭 포함되었으면 하는 기능</label>
+          <textarea name="wish" placeholder="자유롭게 작성해 주세요"></textarea>
+        </div>
+
+        <div class="field">
+          <label>벤치마킹하고 싶은 타 기관 사례 / 참고 자료</label>
+          <textarea name="benchmark" placeholder="알고 계신 사례나 링크가 있다면 공유해 주세요"></textarea>
+        </div>
+
+        <div class="field">
+          <label>기타 의견 / 본부에 전달할 메시지</label>
+          <textarea name="comment"></textarea>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 제출 -->
+    <div class="submit-row">
+      <div class="submit-meta">
+        ※ 응답 내용은 Google Sheets에 자동 저장되며,<br>
+        AI대학혁신본부 외부로 공유되지 않습니다.
+      </div>
+      <button type="submit" class="btn-submit"><span>응답 제출하기 →</span></button>
+    </div>
+
+    <div class="status" id="statusMsg"></div>
+
+  </form>
+
+  <footer>
+    © 2026 GWANGJU HEALTH UNIVERSITY · AI INNOVATION HEADQUARTERS<br>
+    Powered by Google Apps Script · Hosted on GitHub Pages
+  </footer>
+
+</div>
+
+<script>
+  // ====== 설정 ======
+  // GitHub Pages 배포 후, Google Apps Script 웹앱 URL을 여기에 입력
+  const GAS_ENDPOINT = 'YOUR_APPS_SCRIPT_WEBAPP_URL_HERE';
+
+  // ====== 반복업무 동적 추가 ======
+  const taskList = document.getElementById('taskList');
+  const addTaskBtn = document.getElementById('addTaskBtn');
+  const MAX_TASKS = 5;
+  let taskIdx = 0;
+
+  function createTaskBlock(idx) {
+    const block = document.createElement('div');
+    block.className = 'task-block';
+    block.dataset.idx = idx;
+    block.innerHTML = `
+      <div class="task-block-header">
+        <span class="task-block-title">TASK #${idx + 1}</span>
+        <button type="button" class="btn-remove">삭제</button>
+      </div>
+
+      <div class="field">
+        <label>업무명 <span class="required">*</span></label>
+        <input type="text" name="task_name_${idx}" required placeholder="예: 학생 출석인정 신청 처리">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>발생 빈도</label>
+          <select name="task_freq_${idx}">
+            <option value="">— 선택 —</option>
+            <option>매일</option>
+            <option>주 1~3회</option>
+            <option>월 1~3회</option>
+            <option>학기당 1~5회</option>
+            <option>연 1~3회 (시즌성)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>1건당 소요시간</label>
+          <select name="task_time_${idx}">
+            <option value="">— 선택 —</option>
+            <option>10분 미만</option>
+            <option>10~30분</option>
+            <option>30분~1시간</option>
+            <option>1~3시간</option>
+            <option>반나절 이상</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>업무 내용 / 처리 절차 <span class="hint">단계별로 간단히 작성해 주세요</span></label>
+        <textarea name="task_desc_${idx}" placeholder="예: ① 학생이 신청서 제출 → ② 사유서 검토 → ③ 학칙 제38조 해당 여부 확인 → ④ 승인/반려 결정 → ⑤ 결과 통보"></textarea>
+      </div>
+
+      <div class="field">
+        <label>AI 자동화 시 기대 효과</label>
+        <div class="checks">
+          <label class="check-item"><input type="checkbox" name="task_benefit_${idx}" value="시간절감">시간 절감</label>
+          <label class="check-item"><input type="checkbox" name="task_benefit_${idx}" value="정확성">정확성 향상</label>
+          <label class="check-item"><input type="checkbox" name="task_benefit_${idx}" value="민원감소">민원 감소</label>
+          <label class="check-item"><input type="checkbox" name="task_benefit_${idx}" value="기록표준화">기록 표준화</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>우선순위 (본인 판단)</label>
+        <div class="likert">
+          <label><input type="radio" name="task_priority_${idx}" value="1"><span class="num">1</span><span>낮음</span></label>
+          <label><input type="radio" name="task_priority_${idx}" value="2"><span class="num">2</span><span></span></label>
+          <label><input type="radio" name="task_priority_${idx}" value="3"><span class="num">3</span><span>보통</span></label>
+          <label><input type="radio" name="task_priority_${idx}" value="4"><span class="num">4</span><span></span></label>
+          <label><input type="radio" name="task_priority_${idx}" value="5"><span class="num">5</span><span>매우 높음</span></label>
+        </div>
+      </div>
+    `;
+
+    block.querySelector('.btn-remove').addEventListener('click', () => {
+      block.remove();
+      updateAddBtn();
+      renumberTasks();
+    });
+
+    return block;
+  }
+
+  function renumberTasks() {
+    document.querySelectorAll('.task-block').forEach((b, i) => {
+      b.querySelector('.task-block-title').textContent = `TASK #${i + 1}`;
+    });
+  }
+
+  function updateAddBtn() {
+    const count = taskList.children.length;
+    addTaskBtn.disabled = count >= MAX_TASKS;
+    addTaskBtn.textContent = count >= MAX_TASKS
+      ? `최대 ${MAX_TASKS}건까지 입력 가능합니다`
+      : `+ 반복업무 추가 (${count}/${MAX_TASKS})`;
+    addTaskBtn.style.opacity = count >= MAX_TASKS ? '0.4' : '1';
+    addTaskBtn.style.cursor = count >= MAX_TASKS ? 'not-allowed' : 'pointer';
+  }
+
+  addTaskBtn.addEventListener('click', () => {
+    if (taskList.children.length >= MAX_TASKS) return;
+    taskList.appendChild(createTaskBlock(taskIdx++));
+    updateAddBtn();
+  });
+
+  // 초기 1건 자동 생성
+  taskList.appendChild(createTaskBlock(taskIdx++));
+  updateAddBtn();
+
+  // ====== 폼 제출 ======
+  const form = document.getElementById('surveyForm');
+  const statusMsg = document.getElementById('statusMsg');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const submitBtn = form.querySelector('.btn-submit');
+    const orig = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span>전송 중…</span>';
+
+    // 폼 데이터 수집
+    const formData = new FormData(form);
+    const data = {};
+    for (const [key, value] of formData.entries()) {
+      if (data[key]) {
+        if (Array.isArray(data[key])) data[key].push(value);
+        else data[key] = [data[key], value];
+      } else {
+        data[key] = value;
+      }
+    }
+
+    // 반복업무 정리
+    const tasks = [];
+    document.querySelectorAll('.task-block').forEach((b, i) => {
+      const idx = b.dataset.idx;
+      const task = {
+        name: data[`task_name_${idx}`] || '',
+        frequency: data[`task_freq_${idx}`] || '',
+        time_per_unit: data[`task_time_${idx}`] || '',
+        description: data[`task_desc_${idx}`] || '',
+        benefits: data[`task_benefit_${idx}`] || [],
+        priority: data[`task_priority_${idx}`] || ''
+      };
+      if (task.name) tasks.push(task);
+      // 정리된 키 삭제
+      delete data[`task_name_${idx}`];
+      delete data[`task_freq_${idx}`];
+      delete data[`task_time_${idx}`];
+      delete data[`task_desc_${idx}`];
+      delete data[`task_benefit_${idx}`];
+      delete data[`task_priority_${idx}`];
+    });
+    data.tasks = tasks;
+    data.submitted_at = new Date().toISOString();
+
+    // GitHub Pages 단계: 콘솔에만 출력 (Apps Script URL 미입력 시)
+    if (GAS_ENDPOINT === 'YOUR_APPS_SCRIPT_WEBAPP_URL_HERE') {
+      console.log('=== 수집된 응답 (테스트) ===', data);
+      statusMsg.className = 'status ok show';
+      statusMsg.innerHTML = '✓ 테스트 모드: Apps Script URL이 설정되지 않아 콘솔에 출력되었습니다.<br>실제 배포 시 GAS_ENDPOINT 변수를 설정해 주세요.';
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = orig;
+      return;
+    }
+
+    // Apps Script로 전송
+    try {
+      const res = await fetch(GAS_ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      statusMsg.className = 'status ok show';
+      statusMsg.textContent = '✓ 응답이 정상적으로 제출되었습니다. 협조에 감사드립니다.';
+      form.reset();
+      taskList.innerHTML = '';
+      taskIdx = 0;
+      taskList.appendChild(createTaskBlock(taskIdx++));
+      updateAddBtn();
+    } catch (err) {
+      statusMsg.className = 'status err show';
+      statusMsg.textContent = '✗ 전송 중 오류가 발생했습니다: ' + err.message;
+    }
+
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = orig;
+    statusMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+</script>
+
+</body>
+</html>
